@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Bleu de Chanel",
+    "brand": "Chanel",
+    "notes": ["Grapefruit", "Incense", "Ginger", "Cedar"],
+    "vibeVector": [0.9, 0.2, 0.5]
+  },
+  {
+    "name": "Aventus",
+    "brand": "Creed",
+    "notes": ["Pineapple", "Birch", "Musk", "Oakmoss"],
+    "vibeVector": [0.8, 0.6, 0.7]
+  },
+  {
+    "name": "Baccarat Rouge 540",
+    "brand": "Maison Francis Kurkdjian",
+    "notes": ["Saffron", "Jasmine", "Amberwood", "Cedar"],
+    "vibeVector": [0.4, 0.9, 0.8]
+  },
+  {
+    "name": "Tobacco Vanille",
+    "brand": "Tom Ford",
+    "notes": ["Tobacco", "Vanilla", "Cacao", "Tonka Bean"],
+    "vibeVector": [0.2, 0.8, 0.9]
+  },
+  {
+    "name": "Dior Homme Parfum",
+    "brand": "Dior",
+    "notes": ["Iris", "Leather", "Cedar", "Rose"],
+    "vibeVector": [0.7, 0.3, 0.6]
+  }
+]
