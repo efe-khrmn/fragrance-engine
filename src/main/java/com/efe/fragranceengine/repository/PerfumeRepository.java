@@ -1,0 +1,25 @@
+package com.efe.fragranceengine.repository;
+
+import com.efe.fragranceengine.model.Perfume;
+import org.springframework.data.neo4j.repository.Neo4jRepository;
+import org.springframework.data.neo4j.repository.query.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional; // Make sure this import is here
+
+@Repository
+public interface PerfumeRepository extends Neo4jRepository<Perfume, Long> {
+
+    // 1. Add this line. It allows the Controller to check if a perfume exists.
+    Optional<Perfume> findByName(String name);
+
+    // 2. Your existing AI Vector Search query
+    @Query("MATCH (target:Perfume {name: $perfumeName}) " +
+            "MATCH (other:Perfume) WHERE target <> other " +
+            "WITH other, vector.similarity.cosine(target.vibeVector, other.vibeVector) AS similarity " +
+            "ORDER BY similarity DESC " +
+            "LIMIT $limit " +
+            "RETURN other")
+    List<Perfume> findSimilarPerfumes(String perfumeName, int limit);
+}
