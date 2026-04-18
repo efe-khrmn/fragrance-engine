@@ -7,6 +7,5 @@ public record PerfumeDTO(
         Long id,
         String name,
         String brand,
-        List<String> notes,
-        double[] vibeVector
+        List<String> notes
 ) {}

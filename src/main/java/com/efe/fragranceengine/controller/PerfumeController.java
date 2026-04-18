@@ -57,8 +57,7 @@ public class PerfumeController {
                 perfume.getId(),
                 perfume.getName(),
                 perfume.getBrand(),
-                noteNames,
-                perfume.getVibeVector()
+                noteNames
         );
     }
 }
