@@ -20,6 +20,6 @@ public interface PerfumeRepository extends Neo4jRepository<Perfume, Long> {
             "WITH other, vector.similarity.cosine(target.vibeVector, other.vibeVector) AS similarity " +
             "ORDER BY similarity DESC " +
             "LIMIT $limit " +
-            "RETURN other")
-    List<Perfume> findSimilarPerfumes(String perfumeName, int limit);
+            "RETURN other.name as name")
+    List<String> findSimilarPerfumeNames(String perfumeName, int limit);
 }

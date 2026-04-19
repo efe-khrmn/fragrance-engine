@@ -20,10 +20,12 @@ public class PerfumeService {
 
     private final PerfumeRepository perfumeRepository;
     private final NoteRepository noteRepository;
+    private final EmbeddingService embeddingService;
 
-    public PerfumeService(PerfumeRepository perfumeRepository, NoteRepository noteRepository) {
+    public PerfumeService(PerfumeRepository perfumeRepository, NoteRepository noteRepository, EmbeddingService embeddingService) {
         this.perfumeRepository = perfumeRepository;
         this.noteRepository = noteRepository;
+        this.embeddingService = embeddingService;
     }
     public Perfume savePerfume(Perfume perfume) {
         return perfumeRepository.save(perfume);
@@ -37,19 +39,15 @@ public class PerfumeService {
                 .collect(Collectors.toList());
     }
 
-    @GetMapping("/similar")
-    public List<PerfumeDTO> getSimilarPerfumes(
-            @RequestParam String name,
-            @RequestParam(defaultValue = "3") int limit) {
-
-        // 1. Check if the target perfume actually exists first!
+    public List<PerfumeDTO> getSimilarPerfumes(String name, int limit) {
         perfumeRepository.findByName(name)
-                .orElseThrow(() -> new ResourceNotFoundException("Perfume not found in database: " + name));
+                .orElseThrow(() -> new ResourceNotFoundException("Perfume not found: " + name));
 
-        // 2. Perform the Vector Search and convert results to safe DTOs
-        return perfumeRepository.findSimilarPerfumes(name, limit)
+        return perfumeRepository.findSimilarPerfumeNames(name, limit)
                 .stream()
-                .map(this::convertToDTO)
+                .map(perfumeName -> perfumeRepository.findByName(perfumeName)
+                        .map(this::convertToDTO)
+                        .orElseThrow())
                 .collect(Collectors.toList());
     }
 
@@ -68,7 +66,6 @@ public class PerfumeService {
     }
 
     public PerfumeDTO createPerfume(CreatePerfumeRequest request) {
-        // Check if perfume already exists
         perfumeRepository.findByName(request.name())
                 .ifPresent(p -> {
                     throw new DuplicateResourceException("Perfume already exists: " + request.name());
@@ -78,7 +75,6 @@ public class PerfumeService {
         perfume.setName(request.name());
         perfume.setBrand(request.brand());
 
-        // Same note logic as the seeder
         for (String noteName : request.notes()) {
             Note note = noteRepository.findByName(noteName)
                     .orElseGet(() -> {
@@ -89,7 +85,19 @@ public class PerfumeService {
             perfume.getNotes().add(note);
         }
 
+        double[] vector = embeddingService.generateVibeVector(
+                request.name(),
+                request.brand(),
+                request.notes()
+        );
+        perfume.setVibeVector(vector);
+
         Perfume saved = perfumeRepository.save(perfume);
         return convertToDTO(saved);
+    }
+    public void deletePerfume(String name) {
+        Perfume perfume = perfumeRepository.findByName(name)
+                .orElseThrow(() -> new ResourceNotFoundException("Perfume not found: " + name));
+        perfumeRepository.delete(perfume);
     }
 }

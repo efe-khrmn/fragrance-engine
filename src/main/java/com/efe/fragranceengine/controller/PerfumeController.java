@@ -3,6 +3,7 @@ package com.efe.fragranceengine.controller;
 import com.efe.fragranceengine.dto.CreatePerfumeRequest;
 import com.efe.fragranceengine.dto.PerfumeDTO;
 import com.efe.fragranceengine.service.PerfumeService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,9 +34,15 @@ public class PerfumeController {
     }
 
     @PostMapping
-    public ResponseEntity<PerfumeDTO> createPerfume(@RequestBody CreatePerfumeRequest request) {
+    public ResponseEntity<PerfumeDTO> createPerfume(@Valid @RequestBody CreatePerfumeRequest request) {
         PerfumeDTO created = perfumeService.createPerfume(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @DeleteMapping("/{name}")
+    public ResponseEntity<Void> deletePerfume(@PathVariable String name) {
+        perfumeService.deletePerfume(name);
+        return ResponseEntity.noContent().build();
     }
 }
 

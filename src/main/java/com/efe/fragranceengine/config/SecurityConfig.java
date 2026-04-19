@@ -28,6 +28,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/perfumes/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/perfumes").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/perfumes/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/notes/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/notes").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/notes/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(basic -> {});
@@ -50,4 +54,5 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
 }
