@@ -15,7 +15,7 @@ import java.util.List;
 @RequestMapping("/api/perfumes")
 public class PerfumeController {
 
-    private final PerfumeService perfumeService; // ✅ service, not repo
+    private final PerfumeService perfumeService; //  service, not repo
 
     public PerfumeController(PerfumeService perfumeService) {
         this.perfumeService = perfumeService;

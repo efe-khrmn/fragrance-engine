@@ -71,11 +71,16 @@ public class PerfumeService {
                     throw new DuplicateResourceException("Perfume already exists: " + request.name());
                 });
 
+        List<String> normalizedNotes = request.notes().stream()
+                .map(n -> n.trim().toLowerCase())
+                .distinct()
+                .collect(Collectors.toList());
+
         Perfume perfume = new Perfume();
         perfume.setName(request.name());
         perfume.setBrand(request.brand());
 
-        for (String noteName : request.notes()) {
+        for (String noteName : normalizedNotes) {
             Note note = noteRepository.findByName(noteName)
                     .orElseGet(() -> {
                         Note newNote = new Note();

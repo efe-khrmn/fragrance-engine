@@ -2,6 +2,8 @@ package com.efe.fragranceengine.service;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -15,7 +17,8 @@ public class EmbeddingService {
 
     public double[] generateVibeVector(String perfumeName, String brand, List<String> notes) {
         String description = buildDescription(perfumeName, brand, notes);
-        float[] floatVector = embeddingModel.embed(description);
+        String notesDescription = buildNotesDescription(notes);
+        float[] floatVector = embeddingModel.embed(notesDescription);
         return toDoubleArray(floatVector);
     }
 
@@ -26,6 +29,12 @@ public class EmbeddingService {
                 brand,
                 String.join(", ", notes)
         );
+    }
+
+    private String buildNotesDescription(List<String> notes) {
+        List<String> sorted = new ArrayList<>(notes);
+        Collections.sort(sorted);
+        return "Fragrance notes: " + String.join(", ", sorted);
     }
 
     private double[] toDoubleArray(float[] floats) {
