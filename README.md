@@ -7,7 +7,11 @@ A graph-based fragrance recommendation REST API built with Spring Boot and Neo4j
 -Neo4j Database 
 <img width="1282" height="723" alt="image" src="https://github.com/user-attachments/assets/b43aa221-752c-4dc5-94b8-f118e6e57a11" />
 
--Example query: 
+-Example query on Neo4j database:
+<img width="1301" height="486" alt="image" src="https://github.com/user-attachments/assets/3e5515ef-b352-4853-80cd-8171b3e85a13" />
+
+
+-Example query of our program: 
 http://localhost:8080/api/perfumes/similar?name=YSL%20Myself&limit=3
 -Result:
 <img width="1802" height="148" alt="image" src="https://github.com/user-attachments/assets/4d71c918-c62e-476f-8847-141a4b9b5186" />
