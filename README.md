@@ -3,6 +3,8 @@
 A graph-based fragrance recommendation REST API built with Spring Boot and Neo4j. Uses AI-generated vector embeddings to find semantically similar perfumes based on scent notes and fragrance characteristics.
 
 ---
+<img width="1282" height="723" alt="image" src="https://github.com/user-attachments/assets/b43aa221-752c-4dc5-94b8-f118e6e57a11" />
+
 
 ## 🧠 How It Works
 
